@@ -72,9 +72,9 @@
 			
 			<p class="margenParrJust">
 				<span style="font-size:9.0pt;line-height:115%;font-family:&quot;Arial&quot;,sans-serif" lang="ES">Que
-				en virtud de las Resoluciones No. 009 del 15 de enero de 2020 el señor Rector
+				en virtud del artículo 9º de la Resolución de Rectoría 004 de 06 de enero de 2026 el señor Rector
 				de la Universidad Distrital Francisco José de Caldas delega en el Decano de la
-				Facultad del Medio Ambiente y Recursos Naturales la ordenación del gasto y la
+				Facultad de Medio Ambiente y Recursos Naturales la ordenación del gasto y la
 				contratación para el rubro de Practicas Académicas Facultad del Medio Ambiente.<o:p></o:p></span>
 			</p>
 			

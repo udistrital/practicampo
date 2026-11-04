@@ -1385,7 +1385,7 @@ class ProgramacionController extends Controller
                         ->where('id', $docente_id)
                         ->first();
 
-                    $docentes_practica->{"docente_apoyo_$i"} = $nombre_docente->full_name;
+                    $docentes_practica->{"docente_apoyo_$i"} = $nombre_docente?->full_name;
                 } else {
                     $docentes_practica->{"docente_apoyo_$i"} = null;
                 }
@@ -4117,7 +4117,7 @@ class ProgramacionController extends Controller
                                 ->where('id', $docente_id)
                                 ->first();
 
-                            $docentes_practica->{"docente_apoyo_$i"} = $nombre_docente->full_name;
+                            $docentes_practica->{"docente_apoyo_$i"} = $nombre_docente?->full_name;
                         } else {
                             $docentes_practica->{"docente_apoyo_$i"} = null;
                         }
@@ -4523,14 +4523,14 @@ class ProgramacionController extends Controller
             $programacion = programacion::where('id', $id)->first();
             $nuevo_docente = DB::table('users')
             ->select('id',DB::raw('CONCAT_WS(" ", primer_nombre, segundo_nombre, primer_apellido, segundo_apellido) as full_name'))        
-            ->where('id',$request->get('id_docente'));
+            ->where('id',$request->get('id_docente'))->first();
             $programacion->id_docente_responsable = $request->get('id_docente');
             $transporte_menor = transporte_menor::where('id', $id)->first();
-            if($transporte_menor->cant_trans_menor_rp > 0){
-                $transporte_menor->docente_resp_t_menor_rp= $nuevo_docente->full_name;
+            if($transporte_menor && $transporte_menor->cant_trans_menor_rp > 0){
+                $transporte_menor->docente_resp_t_menor_rp= $nuevo_docente?->full_name;
             }
-            if($transporte_menor->cant_trans_menor_ra > 0){
-                $transporte_menor->docente_resp_t_menor_ra= $nuevo_docente->full_name;
+            if($transporte_menor && $transporte_menor->cant_trans_menor_ra > 0){
+                $transporte_menor->docente_resp_t_menor_ra= $nuevo_docente?->full_name;
             }
             $programacion->update();
             $transporte_menor->update();
@@ -5156,7 +5156,7 @@ class ProgramacionController extends Controller
                                 ->where('id', $docente_id)
                                 ->first();
 
-                            $docentes_practica->{"docente_apoyo_$i"} = $nombre_docente->full_name;
+                            $docentes_practica->{"docente_apoyo_$i"} = $nombre_docente?->full_name;
                         } else {
                             $docentes_practica->{"docente_apoyo_$i"} = null;
                         }

@@ -1,0 +1,50 @@
+id	programa_academico	espacio_academico	docente	fecha_salida	aprobacion_coordinador	aprobacion_decano	aprobacion_asistD
+1271	Ingeniería Forestal	Ordenamiento Territorial	Fabian Hernández	2026-03-12	4	5	5
+1364	Tecnología en Saneamiento Ambiental	Organización Comunitaria	Carlos Rodriguez	2026-03-21	4	5	5
+1386	Ingeniería Ambiental	Evaluación Ambiental II	LUIS CASTILLO	2026-04-20	5	5	5
+1394	Especialización en Ambiente y Desarrollo Local	Ordenamiento y Planificación Local	Clara Botia	2026-05-02	7	5	5
+1123	Ingeniería Ambiental	Geología y Geomorfología	María Larrota	2026-05-04	7	5	5
+1133	Ingeniería Ambiental	Cartografía	Jose Figueroa	2026-05-05	7	5	5
+1160	Ingeniería Ambiental	Climatología	ALVARO BUSTAMANTE	2026-05-05	7	5	5
+1083	Administración Ambiental	Introducción a la Administración Ambiental	DIANA CASTRO	2026-05-05	7	5	5
+1103	Administración Deportiva	Deporte de Alto Rendimiento	Miguel García	2026-05-05	7	5	5
+1214	Ingeniería Forestal	Ecología Forestal Avanzada	Edgard Cantillo	2026-05-06	7	5	5
+1178	Ingeniería Ambiental	Biología Comparada	JUAN GARIBELLO	2026-05-06	7	5	5
+1124	Ingeniería Ambiental	Geología y Geomorfología	María Larrota	2026-05-07	7	5	5
+1251	Ingeniería Forestal	Biología General	William Ariza	2026-05-07	5	5	5
+1209	Ingeniería Forestal	Fisiología Forestal	Juan Barreto	2026-05-07	7	5	5
+1252	Ingeniería Forestal	Biología General	William Ariza	2026-05-07	7	5	5
+1171	Ingeniería Ambiental	Fundamentos de Ecología	Carolina Lozano	2026-05-08	7	5	5
+1279	Ingeniería Sanitaria	Acueductos	Diego Pulgarín	2026-05-08	7	5	5
+1127	Ingeniería Ambiental	Suelos	César Álvarez	2026-05-08	7	5	5
+1370	Tecnología en Saneamiento Ambiental	Hidráulica	Jaime Gil	2026-05-08	7	5	5
+1387	Ingeniería Forestal	Botánica Taxonómica	Rocio Cortes	2026-05-09	7	5	5
+1111	Especialización en Ambiente y Desarrollo Local	Ordenamiento y Planificación Local	Clara Botia	2026-05-09	5	5	5
+1345	Tecnología en Gestión Ambiental y Servicios Públicos	Manejo Integral de Cuencas Hidrográficas	Helmut Espinosa	2026-05-12	7	5	5
+1188	Ingeniería Ambiental	Ordenamiento Territorial Urbano	CLAUDIA GUERRERO	2026-05-12	7	5	5
+1158	Ingeniería Ambiental	Ordenamiento Territorial Urbano	Clara Botia	2026-05-13	7	5	5
+1153	Ingeniería Ambiental	Ordenamiento Territorial Rural	CLAUDIA GUERRERO	2026-05-13	7	5	5
+1089	Administración Ambiental	Organización Comunitaria	Carmen Mosquera	2026-05-14	7	5	5
+1154	Ingeniería Ambiental	Ordenamiento Territorial Rural	CLAUDIA GUERRERO	2026-05-14	7	5	5
+1218	Ingeniería Forestal	Mediciones Forestales	Robert Leal	2026-05-14	5	5	5
+1105	Administración Deportiva	Escenarios y Entornos Deportivos	Miguel García	2026-05-18	7	5	5
+1190	Ingeniería Ambiental	Ecología Analítica	David Valbuena	2026-05-19	7	5	5
+1338	Tecnología en Gestión Ambiental y Servicios Públicos	Ecología	Carolina Lozano	2026-05-20	7	5	5
+1290	Ingeniería Sanitaria	Tratamiento y Disposición de Residuos Sólidos	Carmen Mosquera	2026-05-20	7	5	5
+1315	Ingeniería Topográfica	Levantamientos Especiales	Zamir Maturana	2026-05-21	7	5	5
+1170	Ingeniería Ambiental	Fundamentos de Ecología	Carolina Lozano	2026-05-21	7	5	5
+1297	Ingeniería Sanitaria	Procesos Unitarios I	Abel Barrera	2026-05-21	7	5	5
+1233	Ingeniería Forestal	Cuencas Hidrográficas	Luis Ortiz	2026-05-21	4	5	5
+1191	Ingeniería Ambiental	Ecología Analítica	David Valbuena	2026-05-22	7	5	5
+1222	Ingeniería Forestal	Aprovechamiento Forestal	Robert Leal	2026-05-22	5	5	5
+1363	Tecnología en Saneamiento Ambiental	Fundamentos de Ecología	Luisa Velasquez	2026-05-23	7	5	5
+1311	Ingeniería Topográfica	Geología y Geomorfología	Jhon León	2026-05-23	7	5	5
+1147	Ingeniería Ambiental	Química Ambiental Aplicada	Andrea Lache	2026-05-23	7	5	5
+1298	Ingeniería Sanitaria	Plantas de Agua Residual	Abel Barrera	2026-05-26	7	5	5
+1337	Tecnología en Gestión Ambiental y Servicios Públicos	Gestión Comercial de los Servicios Públicos	Erney Ramos	2026-05-27	7	5	5
+1327	Tecnología en Gestión Ambiental y Servicios Públicos	Manejo Integral de Residuos Sólidos	Fernando Sanchez	2026-05-28	7	5	5
+1366	Tecnología en Saneamiento Ambiental	Sociedad y Ambiente	Carlos Rodriguez	2026-05-29	7	5	5
+1301	Ingeniería Sanitaria	Salida Integral de Ingeniería Sanitaria	Abel Barrera	2026-05-31	7	5	5
+1309	Ingeniería Topográfica	Análisis y Gestión del Riesgo	Jhon León	2026-06-05	7	5	5
+1378	Tecnología en Saneamiento Ambiental	Introducción al Saneamiento Ambiental	Martin Sánchez	2026-06-06	7	5	5
+1280	Ingeniería Sanitaria	Acueductos	Diego Pulgarín	2026-11-06	5	5	5

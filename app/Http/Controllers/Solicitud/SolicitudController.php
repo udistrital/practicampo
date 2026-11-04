@@ -402,7 +402,7 @@ class SolicitudController extends Controller
 
                     $presupuesto_programa_academico = presupuesto_programa_academico::where('id_programa_academico','=',$programacion_practica->id_programa_academico)->first();
 
-                    $num_estudiantes = $request->get('num_estudiantes_aprox');
+                    $num_estudiantes = $programacion_practica->num_estudiantes_aprox;
                     //$total_docentes_apoyo = $request->get('total_docentes_apoyo');
                     $total_docentes_apoyo = $docentes_practica->total_docentes_apoyo;
                     $num_acompa_apoyo = $request->get('num_apoyo');
@@ -573,7 +573,7 @@ class SolicitudController extends Controller
                                 $costos_programacion->vlr_otros_boletas_rp=$vlr_otros_boletas_rp;
                                 $costos_programacion->viaticos_estudiantes_rp=$viaticos_estudiantes_rp;
                                 $costos_programacion->viaticos_docente_rp=$viaticos_docente_rp;
-                                $costos_programacion->total_presupuesto_rp=$vlr_materiales_rp+$viaticos_estudiantes_rp+$viaticos_docente_rp+$nuevo_costo_total_transporte_menor_rp;
+                                $costos_programacion->total_presupuesto_rp=$vlr_materiales_rp+$vlr_guias_baquianos_rp+$vlr_otros_boletas_rp+$viaticos_estudiantes_rp+$viaticos_docente_rp+$nuevo_costo_total_transporte_menor_rp;
                             /**Tabla costos_programacion RP*/
                                 
                             /**Tabla riesgos_amenazas_programacion RP*/
@@ -859,7 +859,7 @@ class SolicitudController extends Controller
             $programacion = programacion::where('id', $id)->first();
             $nuevo_docente = DB::table('users')
             ->select('id',DB::raw('CONCAT_WS(" ", primer_nombre, segundo_nombre, primer_apellido, segundo_apellido) as full_name'))        
-            ->where('id',$request->get('id_docente'));
+            ->where('id',$request->get('id_docente'))->first();
             $programacion->id_docente_responsable = $request->get('id_docente');
             $transporte_menor = transporte_menor::where('id', $id)->first();
             if($solicitud->confirm_creador == 1){
@@ -869,10 +869,10 @@ class SolicitudController extends Controller
                 $solicitud->id_docente_confirm = $request->get('id_docente');
             }
             if($transporte_menor->cant_trans_menor_rp > 0){
-                $transporte_menor->docente_resp_t_menor_rp= $nuevo_docente->full_name;
+                $transporte_menor->docente_resp_t_menor_rp= $nuevo_docente?->full_name;
             }
             if($transporte_menor->cant_trans_menor_ra > 0){
-                $transporte_menor->docente_resp_t_menor_ra= $nuevo_docente->full_name;
+                $transporte_menor->docente_resp_t_menor_ra= $nuevo_docente?->full_name;
             }
             $solicitud->update();
             $programacion->update();
@@ -2732,7 +2732,7 @@ class SolicitudController extends Controller
                                 ->where('id', $docente_id)
                                 ->first();
 
-                            $docentes_practica->{"docente_apoyo_$i"} = $nombre_docente->full_name;
+                            $docentes_practica->{"docente_apoyo_$i"} = $nombre_docente?->full_name;
                         } else {
                             $docentes_practica->{"docente_apoyo_$i"} = null;
                         }
@@ -2882,7 +2882,7 @@ class SolicitudController extends Controller
                             $costos_programacion->vlr_otros_boletas_rp=$vlr_otros_boletas_rp;
                             $costos_programacion->viaticos_estudiantes_rp=$viaticos_estudiantes_rp;
                             $costos_programacion->viaticos_docente_rp=$viaticos_docente_rp;
-                            $costos_programacion->total_presupuesto_rp=$vlr_materiales_rp+$viaticos_estudiantes_rp+$viaticos_docente_rp+$nuevo_costo_total_transporte_menor_rp;
+                            $costos_programacion->total_presupuesto_rp=$vlr_materiales_rp+$vlr_guias_baquianos_rp+$vlr_otros_boletas_rp+$viaticos_estudiantes_rp+$viaticos_docente_rp+$nuevo_costo_total_transporte_menor_rp;
                         /**Tabla costos_programacion RP*/
                             
                         /**Tabla riesgos_amenazas_programacion RP*/
