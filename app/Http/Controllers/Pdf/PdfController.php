@@ -155,6 +155,7 @@ class PdfController extends Controller
 //dd($doce_pract_int);
         $contador = 0;
         $sumatoria_presupuesto=0;
+        $sumatoria_presupuesto_tm=0;
 
         $viaticos_docente = 0;
         $viaticos_estudiante = 0;
@@ -194,10 +195,12 @@ class PdfController extends Controller
                 $viaticos_estudiante = $sol->viaticos_estudiantes_rp;
                 $valor_est_trans = $sol->valor_estimado_transporte_rp;
                 $transporte_menor = $sol->costo_total_transporte_menor_rp;
-                $total_resolucion =  $valor_materiales + $valor_baquianos + $valor_boletas + $transporte_menor + $viaticos_docente + $viaticos_estudiante;
-                $list_presupuesto_total[$contador-1] = ['total_presupuesto'=>$total_resolucion,//$sol->total_presupuesto_ra, 
+                $total_resolucion =  $valor_materiales + $valor_baquianos + $valor_boletas + $viaticos_docente + $viaticos_estudiante;
+                $list_presupuesto_total[$contador-1] = ['total_presupuesto'=>$total_resolucion,
+                                                    'valor_transporte_menor'=>$transporte_menor,//$sol->total_presupuesto_ra, 
                                                     'id_proy'=>$sol->id];
-                $sumatoria_presupuesto+= $total_resolucion;   
+                $sumatoria_presupuesto+= $total_resolucion;  
+                $sumatoria_presupuesto_tm+= $transporte_menor;   
                 //$sumatoria_presupuesto = $sumatoria_presupuesto + $sol->total_presupuesto_rp;
                 // $doce_pract_int[] =['id'=>$docente_resp->id,'full_name'=>$docente_resp->full_name,
                 // 'email'=>$docente_resp->email,'celular'=>$docente_resp->celular];
@@ -234,10 +237,12 @@ class PdfController extends Controller
                 $viaticos_estudiante = $sol->viaticos_estudiantes_ra;
                 $valor_est_trans = $sol->valor_estimado_transporte_ra;
                 $transporte_menor = $sol->costo_total_transporte_menor_ra;
-                $total_resolucion =  $valor_materiales + $valor_baquianos + $valor_boletas + $transporte_menor + $viaticos_docente + $viaticos_estudiante;
-                $list_presupuesto_total[$contador-1] = ['total_presupuesto'=>$total_resolucion,//$sol->total_presupuesto_ra, 
+                $total_resolucion =  $valor_materiales + $valor_baquianos + $valor_boletas + $viaticos_docente + $viaticos_estudiante;
+                $list_presupuesto_total[$contador-1] = ['total_presupuesto'=>$total_resolucion,
+                                                    'valor_transporte_menor'=>$transporte_menor,//$sol->total_presupuesto_ra, 
                                                     'id_proy'=>$sol->id];
-                $sumatoria_presupuesto+= $total_resolucion;   
+                $sumatoria_presupuesto+= $total_resolucion;  
+                $sumatoria_presupuesto_tm+= $transporte_menor;    
                 // $doce_pract_int[] =['id'=>$docente_resp->id,'full_name'=>$docente_resp->full_name,
                 // 'email'=>$docente_resp->email,'celular'=>$docente_resp->celular];
 
@@ -891,6 +896,7 @@ class PdfController extends Controller
                                 'vlr_trans_menor'=>$list_vlr_trans_menor,
                                 'presupuesto'=>$list_presupuesto_total,
                                 'sumatoria_presupuesto'=>$sumatoria_presupuesto,
+                                'sumatoria_presupuesto_tm'=>$sumatoria_presupuesto_tm,
                                 'doce_pract_int'=>$doce_pract_int,
                                 'docentes_practica'=>$docentes_practica,
                                 'espa_pract_int'=>$espa_pract_int,

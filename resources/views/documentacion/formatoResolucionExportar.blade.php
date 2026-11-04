@@ -1,17 +1,15 @@
-
 <!DOCTYPE HTML>
 
-<html  lang="es"> 
+<html lang="es"> 
 <head>
     <style>
-
         P{font-family:"Arial, sans-serif";font-size:10pt}
         .page-break {
         /* page-break-before: none; */
         page-break-after: always;
         position:fixed;bottom:0cm;left:0cm;right:0cm;height:110px;
         }
-		.page-break-before {
+        .page-break-before {
         page-break-before: always;
         position:fixed;bottom:0cm;left:0cm;right:0cm;height:110px;
         }
@@ -97,9 +95,14 @@
 	    @endforeach
             :<br>
         </p>
+
+        <p align="center" style="margin-top: 10px; margin-bottom: 5px; font-size: 7.5pt; font-family: 'Arial', sans-serif;">
+            <strong>RUBRO DE PRÁCTICAS</strong>
+        </p>
+
         <div align="center" style="margin-top:0cm;margin-bottom:0cm;margin-left: -5px;margin-right: -5px;">
             <table class="table table-bordered" width="85%" style="border-collapse: collapse;">                
-				<tr>
+                <tr>
                     <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:70pt">ASIGNATURA</th>
                     <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:55pt">DOCENTES</th>
                     <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:50pt">SITIO DE DESARROLLO</th>
@@ -107,27 +110,20 @@
                     <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:25pt">No. DÍAS</th>
                     <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:52.5pt">VIATICOS DOCENTES</th>
                     <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:52.5pt">AUXILIO ESTUDIANTES</th>
-                    <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:52.5pt">TRANSPORTE MENOR/LOCAL</th>
                     <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:57.5pt">OTROS</th>
                     <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:35pt">TOTAL DISPONIBILIDAD</th>
-				</tr>               
+                </tr>               
                 
-                @foreach($solicitud_practica as $sol)							
-                    <tr>				
-                        <td style="border: 1px solid;">													
-                            <!--<p class="MsoNormal" style="text-align:center;margin-top: 4px;margin-bottom: 0px;height:5px" align="center">
-                                <span >&nbsp;</span>
-                            </p>-->
+                @foreach($solicitud_practica as $sol)                           
+                    <tr>                
+                        <td style="border: 1px solid;">                                                 
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
                                 <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
                                     @foreach ($espa_pract_int as $item)
                                         <?php if($sol->id == $item['id_proy']) echo $item['espacio_academico'] ?>
-                                    	<br>
-				    @endforeach</span>
+                                        <br>
+                                    @endforeach</span>
                             </p>
-                            <!--<p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
-                                <span >&nbsp;</span>
-                            </p>-->
                         </td>
                         <td style="border: 1px solid;">
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
@@ -166,7 +162,7 @@
                                     @endphp
 
                                     @if(!is_null($sol->docente_apoyo_1))
-					{{ ucwords(strtolower($sol->docente_apoyo_1)) }}
+                                        {{ ucwords(strtolower($sol->docente_apoyo_1)) }}
                                     @endif
                                     @if(!is_null($sol->docente_apoyo_2))
                                         <br><br>
@@ -204,7 +200,6 @@
                                         <br><br>
                                         {{ ucwords(strtolower($sol->docente_apoyo_10)) }}
                                     @endif
-                                    </span>
                                 </span>
                             </p>
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
@@ -230,9 +225,7 @@
                             </p>
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
                                 <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
-                                    {{-- @foreach($f_sal_reg as $fechas) --}}
-                                        <?php echo $sol->fecha_salida?><br>al<br><?php echo $sol->fecha_regreso?> 
-                                    {{-- @endforeach  --}}
+                                    <?php echo $sol->fecha_salida?><br>al<br><?php echo $sol->fecha_regreso?> 
                                 </span>
                             </p>
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
@@ -254,89 +247,73 @@
                         <td style="border: 1px solid;">
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
                                 <span >&nbsp;</span>
-                                </p>
-                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
-                                    <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
-                                         @foreach($total_asistentes as $t_asi)
-                                            @if($sol->id == $t_asi['id_proy'])
-                                                
-                                                @php
-                                                   $cadena = "";
-                                                   if($sol->duracion_num_dias > 1){
-                                                      $cadena = strval(number_format($control_sistema->vlr_docen_max,0,',','.'));
-                                                   } else 
-                                                      if($sol->duracion_num_dias == 1) {
-                                                         $cadena = strval(number_format($control_sistema->vlr_docen_min,0,',','.'));
-                                                      }
-						   $cadena = $cadena . ' * ' . ((int)$t_asi['num_docentes']) . ' * ';
-                                                   if($sol->duracion_num_dias > 1){
-                                                      $cadena = $cadena . strval($sol->duracion_num_dias-0.5);
-                                                   } else if($sol->duracion_num_dias == 1){
-                                                      $cadena = $cadena . strval($sol->duracion_num_dias);
-                                                   }
-                                                   
-                                                   foreach($viaticos_docente as $item){
-                                                      if($sol->id == $item['id_proy']){
-                                                         if($item['vlr_viaticos_docente'] <> 0){
-                                                            echo $cadena . '<br>';
-                                                         }
-                                                         echo '= $'.number_format($item['vlr_viaticos_docente'],0,',','.');   
-                                                      }
-                                                   }
-						   
-                                                @endphp
-                                            @endif
-                                        @endforeach
-                                        </span>
-                                </p>
-                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
-                                    <span >&nbsp;</span>
-                                </p>
+                            </p>
+                            <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
+                                <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
+                                     @foreach($total_asistentes as $t_asi)
+                                        @if($sol->id == $t_asi['id_proy'])
+                                            @php
+                                               $cadena = "";
+                                               if($sol->duracion_num_dias > 1){
+                                                  $cadena = strval(number_format($control_sistema->vlr_docen_max,0,',','.'));
+                                               } else if($sol->duracion_num_dias == 1) {
+                                                  $cadena = strval(number_format($control_sistema->vlr_docen_min,0,',','.'));
+                                               }
+                                               $cadena = $cadena . ' * ' . ((int)$t_asi['num_docentes']) . ' * ';
+                                               if($sol->duracion_num_dias > 1){
+                                                  $cadena = $cadena . strval($sol->duracion_num_dias-0.5);
+                                               } else if($sol->duracion_num_dias == 1){
+                                                  $cadena = $cadena . strval($sol->duracion_num_dias);
+                                               }
+                                               
+                                               foreach($viaticos_docente as $item){
+                                                  if($sol->id == $item['id_proy']){
+                                                     if($item['vlr_viaticos_docente'] <> 0){
+                                                        echo $cadena . '<br>';
+                                                     }
+                                                     echo '= $'.number_format($item['vlr_viaticos_docente'],0,',','.');   
+                                                  }
+                                               }
+                                            @endphp
+                                        @endif
+                                    @endforeach
+                                </span>
+                            </p>
+                            <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
+                                <span >&nbsp;</span>
+                            </p>
                         </td>
                         <td style="border: 1px solid;">
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
                                 <span >&nbsp;</span>
-                                </p>
-                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
-                                    <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
-                                        @foreach($total_asistentes as $t_asi)
-                                            @if($sol->id == $t_asi['id_proy'])
-                                                @php
-                                                   $cadena = "";
-                                                   if($sol->duracion_num_dias > 1){
-                                                      $cadena = strval(number_format($control_sistema->vlr_estud_max,0,',','.'));
-                                                   } else 
-                                                      if ($sol->duracion_num_dias == 1) {
-                                                         $cadena = strval(number_format($control_sistema->vlr_estud_min,0,',','.'));
-                                                      }
-                                                   $cadena = $cadena . ' * ' . $t_asi['num_estudiantes'] . ' * ' . strval($sol->duracion_num_dias);
-                                                   foreach($viaticos_estudiante as $item){
-                                                      if($sol->id == $item['id_proy']){
-                                                         if($item['vlr_viaticos_estudiantes'] <> 0){
-                                                           echo $cadena . '<br>'; 
-                                                         }
-                                                         echo '= $'. strval(number_format($item['vlr_viaticos_estudiantes'],0,',','.'));
-                                                      }
-                                                   }
-                                                @endphp 
-                                            @endif
-                                        @endforeach
-                                        </span>
-                                </p>
-                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
-                                    <span >&nbsp;</span>
-                                </p>
-                        </td>
-
-                        <td style="border: 1px solid;">
-                            
+                            </p>
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
                                 <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
-                                    @foreach($vlr_trans_menor as $item)
-                                        <?php if($sol->id == $item['id_proy']) echo '$'.number_format($item['vlr_total_transporte_menor'],0,',','.')?>
+                                    @foreach($total_asistentes as $t_asi)
+                                        @if($sol->id == $t_asi['id_proy'])
+                                            @php
+                                               $cadena = "";
+                                               if($sol->duracion_num_dias > 1){
+                                                  $cadena = strval(number_format($control_sistema->vlr_estud_max,0,',','.'));
+                                               } else if ($sol->duracion_num_dias == 1) {
+                                                  $cadena = strval(number_format($control_sistema->vlr_estud_min,0,',','.'));
+                                               }
+                                               $cadena = $cadena . ' * ' . $t_asi['num_estudiantes'] . ' * ' . strval($sol->duracion_num_dias);
+                                               foreach($viaticos_estudiante as $item){
+                                                  if($sol->id == $item['id_proy']){
+                                                     if($item['vlr_viaticos_estudiantes'] <> 0){
+                                                       echo $cadena . '<br>'; 
+                                                     }
+                                                     echo '= $'. strval(number_format($item['vlr_viaticos_estudiantes'],0,',','.'));
+                                                  }
+                                               }
+                                            @endphp 
+                                        @endif
                                     @endforeach
                                 </span>
-                                
+                            </p>
+                            <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
+                                <span >&nbsp;</span>
                             </p>
                         </td>
 
@@ -346,10 +323,8 @@
                                     <p class="MsoNormal" style="text-align:center;margin-top:0px;margin-bottom: 0px;" align="center">
                                         <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
                                             <strong>MATERIALES:</strong> ${{number_format($item['vlr_materiales'],0,',','.')}}</span>
-                                        <!-- <br> -->
                                         <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
                                             <strong>GUÍAS/BAQUIANOS:</strong> ${{number_format($item['vlr_guias_baquianos'],0,',','.')}}</span>
-                                        <!-- <br>     -->
                                         <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
                                             <strong>BOLETAS/OTROS:</strong> ${{number_format($item['vlr_otros_boletas'],0,',','.')}}</span>
                                     </p>
@@ -359,105 +334,209 @@
                                             <strong>TOTAL OTROS</strong></span>
                                         <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
                                         ${{number_format($item['vlr_materiales'] + $item['vlr_guias_baquianos'] + $item['vlr_otros_boletas'],0,',','.')}}</span>
-                                        <!-- <br> -->
                                     </p>
                                 @endif
                             @endforeach
                         </td>
 
                         <td style="border: 1px solid;">
-                            
                             <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
                                 <span >&nbsp;</span>
-                                </p>
-                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
-                                    <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
-                                        @foreach($presupuesto as $item)
-                                            @if($sol->id == $item['id_proy'])
-                                                ${{number_format($item['total_presupuesto'],0,',','.')}}
-                                            @endif
-                                        @endforeach
-                                        </span>
-                                </p>
-                                <!-- <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
-                                    <span >&nbsp;</span>
-                                </p> -->
-								@if($loop->last)
-									<tr>
-										<td colspan="9" style="border: 1px solid;">
-											<!-- <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
-												<span >&nbsp;</span>
-											</p> -->
-											<p class="MsoNormal" style="text-align:left;margin-top: 3px;margin-bottom: 0px;margin-left: 12px;" align="center">
-												<span style="font-size:6.3pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
-												<strong>TOTAL</strong>
-												<!-- <br><br> -->
-												</span>
-											</p>
-											<!-- <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
-												<span >&nbsp;</span>
-											</p> -->
-										</td>
-										<td colspan="1" style="border: 1px solid;">
-											
-											<!-- <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
-												<span >&nbsp;</span>
-											</p> -->
-											<p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
-												<span style="font-size:6.3pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
-												<?php echo '$'.number_format($sumatoria_presupuesto,0,',','.')?>
-												<!-- <br><br> -->
-												</span>
-											</p>
-											<!-- <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;height:5px" align="center">
-												<span >&nbsp;</span>
-											</p> -->
-										</td>
-									</tr>
-									<tr>
-									<td colspan="10">
-									<ul style="margin-top: 0px;margin-bottom: 0px;">
-									  <li><p align="justify"><?= $parrafos_modificables->parr_11?> {{ number_format($vlr_viaticos->vlr_docen_max,0,',','.')}}</p></li>
-									  <li><p align="justify"><?= $parrafos_modificables->parr_12?> {{ number_format($vlr_viaticos->vlr_estud_min,0,',','.')}}</p></li>
-									  <li><p align="justify"><?= $parrafos_modificables->parr_13?> {{ number_format($vlr_viaticos->vlr_estud_max,0,',','.')}}</p></li>
-									</ul> 
-									<div class="page-break"></div>
-									</td>
-									</tr>						
-								@endif
-							
-								@if($loop->iteration % 5 == 0)
-									<div class="page-break" style="border: 0px;"></div>	
-								@endif															
-                        </td>  					
+                            </p>
+                            <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 0px;" align="center">
+                                <span style="font-size:5.5pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
+                                    @foreach($presupuesto as $item)
+                                        @if($sol->id == $item['id_proy'])
+                                            ${{number_format($item['total_presupuesto'],0,',','.')}}
+                                        @endif
+                                    @endforeach
+                                </span>
+                            </p>
+                        </td>
                     </tr>
-					@if($loop->iteration == 5 && $loop->count > 5)
-					<tr>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:70pt">ASIGNATURA</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:55pt">DOCENTES</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:50pt">SITIO DE DESARROLLO</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:42pt">FECHA</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:25pt">No. DÍAS</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:52.5pt">VIATICOS DOCENTES</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:52.5pt">AUXILIO ESTUDIANTES</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:52.5pt">TRANSPORTE MENOR/LOCAL</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:57.5pt">OTROS</th>
-						<th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:35pt">TOTAL DISPONIBILIDAD</th>
-					</tr>    
-					@endif	
-				
+
+                    @if($loop->last)
+                        <tr>
+                            <td colspan="8" style="border: 1px solid;">
+                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 3px;" align="center">
+                                    <span style="font-size:6.3pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
+                                        <strong>TOTAL</strong>
+                                    </span>
+                                </p>
+                            </td>
+                            <td colspan="1" style="border: 1px solid;">
+                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 3px;" align="center">
+                                    <span style="font-size:6.3pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
+                                        <?php echo '$'.number_format($sumatoria_presupuesto,0,',','.')?>
+                                    </span>
+                                </p>
+                            </td>
+                        </tr>
+                    @endif
+                    @if($loop->iteration % 5 == 0 && !$loop->last)
+                        </table>
+                    </div>
+                    <div class="page-break"></div> 
+                    
+                    <div align="center" style="margin-top:0cm;margin-bottom:0cm;margin-left: -5px;margin-right: -5px;">
+                        <table class="table table-bordered" width="85%" style="border-collapse: collapse;">
+                            <tr>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:70pt">ASIGNATURA</th>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:55pt">DOCENTES</th>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:50pt">SITIO DE DESARROLLO</th>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:42pt">FECHA</th>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:25pt">No. DÍAS</th>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:52.5pt">VIATICOS DOCENTES</th>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:52.5pt">AUXILIO ESTUDIANTES</th>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:57.5pt">OTROS</th>
+                                <th style="border: 1px solid; font-size: 6.3pt;text-align: center;width:35pt">TOTAL DISPONIBILIDAD</th>
+                            </tr>
+                    @endif
                 @endforeach
-				@foreach($solicitud_practica as $sol)
-				
-				@endforeach
             </table>                    
         </div>
-        <!--<ul>
-          <li><p align="justify"><?= $parrafos_modificables->parr_11?> {{ number_format($vlr_viaticos->vlr_docen_max,0,',','.')}}</p></li>
-          <li><p align="justify"><?= $parrafos_modificables->parr_12?> {{ number_format($vlr_viaticos->vlr_estud_min,0,',','.')}}</p></li>
-          <li><p align="justify"><?= $parrafos_modificables->parr_13?> {{ number_format($vlr_viaticos->vlr_estud_max,0,',','.')}}</p></li>
-        </ul>-->
-		
+
+        <!-- NUEVA TABLA: RUBRO DE TRANSPORTE MENOR/LOCAL -->
+         @php
+            $mostrar_tabla_transporte = false;
+            if($sumatoria_presupuesto_tm > 0) {
+                $mostrar_tabla_transporte = true;
+            }
+        @endphp
+        @if($mostrar_tabla_transporte)
+        <p align="center" style="margin-top: 15px; margin-bottom: 8px; font-size: 7.5pt; font-family: 'Arial', sans-serif;">
+            <strong>RUBRO DE TRANSPORTE MENOR/LOCAL</strong>
+        </p>
+
+        <div align="center" style="margin-top:0cm;margin-bottom:15px;margin-left: -5px;margin-right: -5px;">
+            <table class="table table-bordered" width="85%" style="border-collapse: collapse; margin-left: auto; margin-right: auto;">
+                <tr>
+                    <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 70pt; padding: 3px;">ASIGNATURA</th>
+                    <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 55pt; padding: 3px;">DOCENTES</th>
+                    <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 50pt; padding: 3px;">SITIO DE DESARROLLO</th>
+                    <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 42pt; padding: 3px;">FECHA</th>
+                    <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 25pt; padding: 3px;">No. DIAS</th>
+                    <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 52.5pt; padding: 3px;">TRANSPORTE MENOR</th>
+                    <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 35pt; padding: 3px;">TOTAL DISPONIBILIDAD</th>
+                </tr>
+                @foreach($solicitud_practica as $sol)
+                    @php
+                        $valor_transporte_actual = 0;
+                        foreach($presupuesto as $item) {
+                            if($sol->id == $item['id_proy']) {
+                                $valor_transporte_actual = $item['valor_transporte_menor'];
+                            }
+                        }
+                    @endphp
+                    @if($valor_transporte_actual > 0)
+                    <tr>
+                        <td style="border: 1px solid; text-align: center; padding: 5px;">
+                            <span style="font-size: 5.5pt; font-family: 'Arial', sans-serif;">
+                                @foreach ($espa_pract_int as $item)
+                                    <?php if($sol->id == $item['id_proy']) echo $item['espacio_academico'] ?>
+                                    <br>
+                                @endforeach
+                            </span>
+                        </td>
+                        <td style="border: 1px solid; text-align: center; padding: 5px;">
+                            <span style="font-size: 5.5pt; font-family: 'Arial', sans-serif;">
+                                @php
+                                    $docentes_mostrados = [];
+                                @endphp
+                                @foreach ($doce_pract_int as $item) 
+                                    @foreach ($espa_pract_int as $esp_pr) 
+                                        @php $clave = $item['id'] . '-' . $sol->id; @endphp
+                                        @if ($esp_pr['id_docente'] == $item['id'] && $sol->id == $esp_pr['id_proy'])
+                                            @if (!in_array($clave, $docentes_mostrados))
+                                                {{ $item['full_name'] }}<br><br>
+                                                @php $docentes_mostrados[] = $clave; @endphp
+                                            @endif
+                                        @endif
+                                    @endforeach
+                                @endforeach
+                                
+                                @if(!is_null($sol->docente_apoyo_1)) {{ ucwords(strtolower($sol->docente_apoyo_1)) }} @endif
+                                @if(!is_null($sol->docente_apoyo_2)) <br><br>{{ ucwords(strtolower($sol->docente_apoyo_2)) }} @endif
+                                @if(!is_null($sol->docente_apoyo_3)) <br><br>{{ ucwords(strtolower($sol->docente_apoyo_3)) }} @endif
+                                @if(!is_null($sol->docente_apoyo_4)) <br><br>{{ ucwords(strtolower($sol->docente_apoyo_4)) }} @endif
+                                @if(!is_null($sol->docente_apoyo_5)) <br><br>{{ ucwords(strtolower($sol->docente_apoyo_5)) }} @endif
+                            </span>
+                        </td>
+                        <td style="border: 1px solid; text-align: center; padding: 5px;">
+                            <span style="font-size: 5.5pt; font-family: 'Arial', sans-serif;">
+                                <?php if($sol->tipo_ruta == 1) echo $sol->destino_rp; elseif($sol->tipo_ruta == 2){echo $sol->destino_ra;}?>
+                            </span>
+                        </td>
+                        <td style="border: 1px solid; text-align: center; padding: 5px;">
+                            <span style="font-size: 5.5pt; font-family: 'Arial', sans-serif;">
+                                <?php echo $sol->fecha_salida?><br>al<br><?php echo $sol->fecha_regreso?>
+                            </span>
+                        </td>
+                        <td style="border: 1px solid; text-align: center; padding: 5px;">
+                            <span style="font-size: 5.5pt; font-family: 'Arial', sans-serif;">
+                                <?= $sol->duracion_num_dias?>
+                            </span>
+                        </td>
+                        <td style="border: 1px solid; text-align: center; padding: 5px;">
+                            <span style="font-size: 5.5pt; font-family: 'Arial', sans-serif;">
+                                ${{ number_format($valor_transporte_actual, 0, ',', '.') }}
+                            </span>
+                        </td>
+                        <td style="border: 1px solid; text-align: center; padding: 5px;">
+                            <span style="font-size: 5.5pt; font-family: 'Arial', sans-serif;">
+                                ${{ number_format($valor_transporte_actual, 0, ',', '.') }}
+                            </span>
+                        </td>
+                    </tr>
+                    @endif
+                    @if($loop->last)
+                        <tr>
+                            <td colspan="6" style="border: 1px solid;">
+                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 3px;" align="center">
+                                    <span style="font-size:6.3pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
+                                        <strong>TOTAL</strong>
+                                    </span>
+                                </p>
+                            </td>
+                            <td colspan="1" style="border: 1px solid;">
+                                <p class="MsoNormal" style="text-align:center;margin-top: 3px;margin-bottom: 3px;" align="center">
+                                    <span style="font-size:6.3pt;font-family:&quot;Arial&quot;,sans-serif;mso-ansi-language:PT-BR" lang="PT-BR">
+                                        <?php echo '$'.number_format($sumatoria_presupuesto_tm,0,',','.')?>
+                                    </span>
+                                </p>
+                            </td>
+                        </tr>
+                    @endif
+                    @if($loop->iteration % 5 == 0 && !$loop->last)
+                        </table>
+                    </div>
+                    <div class="page-break"></div> 
+                    
+                    <div align="center" style="margin-top:0cm;margin-bottom:15px;margin-left: -5px;margin-right: -5px;">
+                        <table class="table table-bordered" width="85%" style="border-collapse: collapse; margin-left: auto; margin-right: auto;">
+                            <tr>
+                                <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 70pt; padding: 3px;">ASIGNATURA</th>
+                                <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 55pt; padding: 3px;">DOCENTES</th>
+                                <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 50pt; padding: 3px;">SITIO DE DESARROLLO</th>
+                                <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 42pt; padding: 3px;">FECHA</th>
+                                <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 25pt; padding: 3px;">No. DIAS</th>
+                                <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 52.5pt; padding: 3px;">TRANSPORTE MENOR</th>
+                                <th style="border: 1px solid; font-size: 6.3pt; text-align: center; width: 35pt; padding: 3px;">TOTAL DISPONIBILIDAD</th>
+                            </tr>
+                    @endif
+                @endforeach
+            </table>
+        </div>
+        @endif
+
+        <!-- LISTA DE VIÁTICOS DEBAJO DE LA SEGUNDA TABLA -->
+        <ul style="margin-top: 10px; margin-bottom: 0px;">
+            <li><p align="justify"><?= $parrafos_modificables->parr_11?> {{ number_format($vlr_viaticos->vlr_docen_max,0,',','.')}}</p></li>
+            <li><p align="justify"><?= $parrafos_modificables->parr_12?> {{ number_format($vlr_viaticos->vlr_estud_min,0,',','.')}}</p></li>
+            <li><p align="justify"><?= $parrafos_modificables->parr_13?> {{ number_format($vlr_viaticos->vlr_estud_max,0,',','.')}}</p></li>
+        </ul> 
+        <div class="page-break"></div>
+        
         <p align="justify"> <strong>ARTÍCULO SEGUNDO:</strong>
             <?= $parrafos_modificables->parr_14?></p>
         <p align="justify"> <strong>ARTÍCULO TERCERO:</strong>
@@ -507,4 +586,3 @@
     </footer>
 </body>
 </html>
-        
