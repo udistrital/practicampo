@@ -56,6 +56,7 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
                 "ESPACIO ACADÉMICO",
                 "RUTA DESARROLLO SALIDA DE CAMPO",
                 "PERIODO ACADÉMICO",
+                "MES TENTATIVO",
                 "NÚMERO DE DÍAS",
                 "NÚMERO ESTUDIANTES",
                 "NÚMERO DOCENTES",
@@ -64,6 +65,7 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
                 "VALOR TRANSPORTE MENOR",
                 "VALOR GUIAS/BAQUIANOS",
                 "VALOR OTROS/BOLETAS",
+                "PRIORIZACIÓN",
                 "OBSERVACIONES"
             ],
             [""],
@@ -78,6 +80,7 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
                 'ea.espacio_academico',
                 'p.destino_rp',
                 DB::raw("CONCAT(p.anio_periodo, '-', p.id_periodo_academico) as periodo_academico"),
+                'p.fecha_salida_aprox_rp',
                 'p.duracion_num_dias_rp',
                 DB::raw("COALESCE(p.num_estudiantes_aprox, 0) AS numero_estudiantes"),
                 DB::raw("COALESCE(dp.num_docentes_apoyo, 0) + COALESCE(pi.cant_espa_aca, 0) + 1 AS numero_docentes"),
@@ -95,13 +98,14 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
             ->join('espacio_academico as ea', 'ea.id', '=', 'p.id_espacio_academico')
             ->join('costos_programacion as cp', 'cp.id', '=', 'p.id')
             //->where('p.aprobacion_decano', '=', 7)
-    //->where('p.aprobacion_consejo_facultad', '=', 3)
-    ->where('p.aprobacion_coordinador', '=', 7)
+            //->where('p.aprobacion_consejo_facultad', '=', 3)
+            ->where('p.aprobacion_coordinador', '=', 7)
             ->where('p.confirm_coord', '=', 1)
             ->whereBetween('p.fecha_salida_aprox_rp', [$fecha_inicial, $fecha_final])
             ->orderBy('pa.programa_academico','ASC')
             ->get();
 
+        
         foreach ($programaciones as $p) {
             $datos[] = [
                 "",
@@ -109,6 +113,7 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
                 $p->espacio_academico,
                 $p->destino_rp,
                 $p->periodo_academico,
+                $p->fecha_salida_aprox_rp ? \Illuminate\Support\Carbon::parse($p->fecha_salida_aprox_rp)->locale('es')->translatedFormat('F') : "",
                 $p->duracion_num_dias_rp,
                 $p->numero_estudiantes,
                 $p->numero_docentes,
@@ -117,6 +122,7 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
                 $p->costo_total_transporte_menor_rp,
                 $p->vlr_guias_baquianos_rp,
                 $p->vlr_otros_boletas_rp,
+                "",
                 ""
             ];
         }
@@ -134,18 +140,18 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
         $sheet->mergeCells('K2:L2');
         $sheet->mergeCells('K3:L3');
         $sheet->mergeCells('K4:L4');
-        $sheet->mergeCells('M2:N4');
-        $sheet->mergeCells('C6:N6');
-        $sheet->mergeCells('C7:N7');
+        $sheet->mergeCells('M2:P4');
+        $sheet->mergeCells('C6:P6');
+        $sheet->mergeCells('C7:P7');
         $sheet->mergeCells('D9:G9');
-        $sheet->mergeCells('I9:N9');
-        $sheet->mergeCells('B11:N11');
-        $columnas = range('B', 'N');
+        $sheet->mergeCells('I9:P9');
+        $sheet->mergeCells('B11:P11');
+        $columnas = range('B', 'P');
         foreach ($columnas as $col) {
             $sheet->mergeCells("{$col}13:{$col}14");
         }
 
-        $sheet->getStyle("A1:O{$lastRow}")->applyFromArray([
+        $sheet->getStyle("A1:Q{$lastRow}")->applyFromArray([
             'fill' => [
                 'fillType' => 'solid',
                 'color' => ['rgb' => 'FFFFFF']
@@ -181,8 +187,8 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
             'B6',
             'B7',
             'C9','H9',
-            'B11','C11','D11','E11','F11','G11','H11','I11', 'J11', 'K11', 'L11', 'M11', 'N11',
-            'B13','C13','D13','E13','F13','G13','H13','I13', 'J13', 'K13', 'L13', 'M13', 'N13',
+            'B11','C11','D11','E11','F11','G11','H11','I11', 'J11', 'K11', 'L11', 'M11', 'N11', 'O11', 'P11',
+            'B13','C13','D13','E13','F13','G13','H13','I13', 'J13', 'K13', 'L13', 'M13', 'N13', 'O13', 'P13',
         ];
         foreach ($celdas as $celda){
             $sheet->getStyle($celda)->applyFromArray([
@@ -207,23 +213,23 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
                 ],
             ]);
 
-        $sheet->getStyle('B1:N13')->applyFromArray([
+        $sheet->getStyle('B1:P13')->applyFromArray([
             'alignment' => ['horizontal' => 'center', 'vertical' => 'center'],
         ]);
         
-        $sheet->getStyle('B2:N4')->applyFromArray([
+        $sheet->getStyle('B2:P4')->applyFromArray([
             'font' => [
                 'size' => 16,
             ]
         ]);
         
-        $sheet->getStyle("B6:N{$lastRow}")->applyFromArray([
+        $sheet->getStyle("B6:P{$lastRow}")->applyFromArray([
             'font' => [
                 'size' => 14,
             ]
         ]);
 
-        $sheet->getStyle("A1:O{$lastRow}")->applyFromArray([
+        $sheet->getStyle("A1:Q{$lastRow}")->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_NONE
@@ -231,11 +237,11 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
             ]
         ]);
         $ranges = [
-            'B2:N4',
-            'B6:N7',
-            'B9:N9',
-            'B11:N11',
-            "B13:N{$lastRow}"
+            'B2:P4',
+            'B6:P7',
+            'B9:P9',
+            'B11:P11',
+            "B13:P{$lastRow}"
         ];
 
         foreach ($ranges as $range) {
@@ -291,7 +297,7 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
         $logo2->setPath(public_path('img/sigud2.jpg'));
         $logo2->setHeight(150);
         $logo2->setWidth(240);
-        $logo2->setCoordinates('M2');
+        $logo2->setCoordinates('O2');
         $logo2->setOffsetX(15);
         $logo2->setOffsetY(55);
 
@@ -315,6 +321,8 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
             'L' => 30,
             'M' => 19,
             'N' => 19,
+            'O' => 19,
+            'P' => 19,
         ];
     }
 }
