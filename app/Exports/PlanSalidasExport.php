@@ -40,9 +40,9 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
     {
         $datos = [
             [""],
-            ["","", "FORMATO: PLAN DE SALIDAS DE CAMPO", "", "","","", "","","", "Código: GD-PR-010-FR-XXX", "", ""],
-            ["","", "Macroproceso: Direccionamiento Estratégico", "", "","","", "","","", "Verisón: 001", "", ""],
-            ["","", "Proceso: Currículo y Calidad", "", "","","", "","","", "Fecha de Aprobación:", "", ""],
+            ["","", "FORMATO: PLAN DE SALIDAS DE CAMPO", "", "","","", "","","", "Código: GD-PR-010-FR-45", "", ""],
+            ["","", "Macroproceso: Gestión Académica", "", "","","", "","","", "Verisón: 001", "", ""],
+            ["","", "Proceso: Gestión de Docencia", "", "","","", "","","", "Fecha de Aprobación:", "2026/09/17", ""],
             [""],
             ["","FACULTAD", "MEDIO AMBIENTE Y RECURSOS NATURALES"],
             ["","VIGENCIA", ""],
@@ -255,7 +255,7 @@ class PlanSalidasExport implements ShouldAutoSize, WithTitle, FromArray, WithSty
             ]);
         }
 
-        $sheet->getStyle('I:M')->applyFromArray([
+        $sheet->getStyle('J:N')->applyFromArray([
             'numberFormat' => [
                 'formatCode' => '$ #,##0',
             ],
